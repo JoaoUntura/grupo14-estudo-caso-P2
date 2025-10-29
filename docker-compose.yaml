@@ -1,0 +1,18 @@
+
+services:
+  database_msql:
+    image: mysql
+    container_name: mysql_estudo
+  
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: mysql_estudo
+      MYSQL_USER: user
+      MYSQL_PASSWORD: unifeob@123
+    ports:
+        - "3306:3306"
+    volumes:
+        - mysql_estudo:/var/lib/mysql
+ 
+volumes:
+  mysql_estudo:
