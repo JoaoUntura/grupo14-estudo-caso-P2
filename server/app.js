@@ -19,9 +19,9 @@ app.use(session({
 
 
 const homeRouter = require('./routers/home')
-
+const detalhesRouter = require('./routers/detalhes')
 app.use('/', homeRouter)
-
+app.use('/detalhes', detalhesRouter)
 
 
 

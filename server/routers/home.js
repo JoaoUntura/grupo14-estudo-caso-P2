@@ -31,9 +31,22 @@ router.post('/', async(req,res) =>{
     console.log(err)
   }
 
-
+ 
 
 })
+
+router.delete('/:id', async (req, res) => {
+  const id = req.params.id
+
+  const resultado = await ordemServicoServices.delete(id);
+
+  if (resultado.sucesso) {
+  
+    res.redirect("/")
+  } else {
+    res.status(400).json({ message: resultado.mensagem });
+  }
+});
 
 
 module.exports = router
